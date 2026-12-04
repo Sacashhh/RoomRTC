@@ -113,7 +113,37 @@ Ajuste estos valores según su red local antes de ejecutar múltiples clientes o
 ### Requisitos
 
 - **Rust** y **Cargo** instalados (toolchain compatible con la edición del proyecto).
-- En Linux, algunas dependencias de medios/audio pueden requerir paquetes del sistema (por ejemplo, bibliotecas para V4L/ALSA/PulseAudio según su entorno). En Windows/macOS, verifique los requisitos nativos de `cpal`, `nokhwa` y captura de cámara/audio de su plataforma.
+- **CMake** instalado (recomendado para builds que compilan dependencias nativas). En entornos con **CMake 4+**, algunos proyectos C antiguos pueden requerir permitir políticas antiguas.
+- En **Linux (Debian/Ubuntu)**, instale dependencias de sistema típicas para audio/video/UI y TLS (ajuste según su distro). Ejemplo usado en CI:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y \
+  libvpx-dev \
+  libopus-dev \
+  libasound2-dev \
+  libssl-dev \
+  libudev-dev \
+  pkg-config \
+  cmake \
+  libgtk-3-dev \
+  libxcb-render0-dev \
+  libxcb-shape0-dev \
+  libxcb-xfixes0-dev \
+  libxkbcommon-dev
+```
+
+- En Windows/macOS, verifique los requisitos nativos de `cpal`, `nokhwa` y captura de cámara/audio de su plataforma.
+
+### Solución de problemas (Linux / CMake)
+
+- Si la compilación falla en dependencias nativas como `audiopus_sys` con errores relacionados a **CMake ≥ 4.0** (políticas antiguas rechazadas), defina:
+
+```bash
+export CMAKE_POLICY_VERSION_MINIMUM=3.5
+```
+
+antes de ejecutar `cargo build` / `cargo test` (o equivalentes en su shell). En CI esto se configura mediante la variable de entorno `CMAKE_POLICY_VERSION_MINIMUM=3.5`.
 
 ### Compilar
 
