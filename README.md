@@ -126,6 +126,8 @@ sudo apt-get install -y \
   libudev-dev \
   pkg-config \
   cmake \
+  clang \
+  libclang-dev \
   libgtk-3-dev \
   libxcb-render0-dev \
   libxcb-shape0-dev \
