@@ -1,0 +1,34 @@
+[package]
+name = "room_rtc"  # o el nombre de tu proyecto
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = "0.33.0"
+nokhwa = { version = "0.10.9", features = ["input-v4l", "output-threaded"] }
+vpx-rs = "0.2.1"
+image = "0.25"
+yuv = "0.8.8"
+local-ip-address = "0.6"
+dimpl = "0.2"
+sha2 = "0.10"
+aes-gcm = "0.10"
+native-tls = "0.2"
+cpal = "0.15"
+opus = "0.3"
+mime_guess = "2.0.5"
+rfd = "0.17.2"
+sctp-proto = "0.7.1"
+bytes = "1.11.1"
+
+[lib]
+name = "room_rtc"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cliente"
+path = "src/main.rs"
+
+[[bin]]
+name = "servidor"
+path = "src/main_servidor.rs"
