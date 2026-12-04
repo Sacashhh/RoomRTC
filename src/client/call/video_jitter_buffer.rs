@@ -265,7 +265,7 @@ pub struct JitterBufferStats {
 
 fn assemble_frame(ssrc: u32, bucket: FrameBucket) -> (u32, Vec<u8>) {
     let mut data = Vec::new();
-    for (_seq, pkt) in bucket.packets.iter() {
+    for pkt in bucket.packets.values() {
         data.extend_from_slice(&pkt.payload);
     }
     (ssrc, data)

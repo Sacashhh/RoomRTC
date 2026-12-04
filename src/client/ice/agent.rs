@@ -100,7 +100,7 @@ impl IceAgent {
             }
         }
 
-        pairs.sort_by(|a, b| b.priority.cmp(&a.priority));
+        pairs.sort_by_key(|a| std::cmp::Reverse(a.priority));
 
         self.logger.info(format!(
             "[ICE] Generados {} pares de candidatos",
